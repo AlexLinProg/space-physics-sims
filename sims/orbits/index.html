@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Солнечная система | Solar system</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="top">
+  <h1><a class="back" href="../../">&larr;</a><span lang="ru">Солнечная система</span><span lang="en">Solar system</span></h1>
+  <button class="lang-btn" type="button">EN</button>
+</header>
+<div class="sim">
+  <canvas id="c"></canvas>
+  <div class="panel" id="panel">
+    <h3><span lang="ru">Параметры</span><span lang="en">Settings</span></h3>
+    <div class="ctrl">
+      <label for="speed"><span><span lang="ru">Скорость времени, лет/с</span><span lang="en">Time speed, years/s</span></span><output for="speed"></output></label>
+      <input type="range" id="speed" data-key="speed" min="0.02" max="3" step="0.01" value="0.3" data-fmt="v.toFixed(2)">
+    </div>
+    <div class="ctrl">
+      <label for="zoom"><span><span lang="ru">Масштаб, а.е.</span><span lang="en">Zoom, AU</span></span><output for="zoom"></output></label>
+      <input type="range" id="zoom" data-key="zoom" min="0.5" max="35" step="0.1" value="2" data-fmt="v.toFixed(1)">
+    </div>
+    <div class="btns">
+      <button type="button" id="pause"><span lang="ru">Пауза</span><span lang="en">Pause</span></button>
+      <button type="button" id="reset"><span lang="ru">Сначала</span><span lang="en">Reset</span></button>
+    </div>
+    <p class="readout" id="readout"></p>
+  </div>
+</div>
+<script src="../../js/common.js"></script>
+<script src="../../js/nbody.js"></script>
+<script src="orbits.js"></script>
+</body>
+</html>
