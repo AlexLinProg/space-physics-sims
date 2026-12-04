@@ -47,3 +47,37 @@ html[data-lang="en"] [lang="ru"] { display: none; }
 .card p { font-size: .9rem; color: var(--muted); margin: 0; }
 
 .foot { text-align: center; color: var(--muted); font-size: .85rem; padding: 24px 16px; }
+
+/* страница симуляции */
+.sim {
+  display: grid; gap: 0;
+  grid-template-columns: 1fr;
+}
+.sim canvas {
+  display: block; width: 100%; height: 62vh; min-height: 300px;
+  background: #000; touch-action: none; cursor: crosshair;
+}
+.panel { background: var(--panel); padding: 14px 16px 24px; }
+.panel h3 { font-size: .95rem; margin: 18px 0 8px; color: var(--muted); font-weight: 600; }
+.panel h3:first-child { margin-top: 0; }
+.ctrl { margin: 0 0 10px; }
+.ctrl label { display: flex; justify-content: space-between; font-size: .9rem; }
+.ctrl output { color: var(--warm); font-variant-numeric: tabular-nums; }
+.ctrl input[type=range] { width: 100%; accent-color: var(--accent); }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.btns button, .btns select {
+  background: #18203a; color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; padding: 6px 12px; font: inherit; font-size: .9rem; cursor: pointer;
+}
+.btns button.on { border-color: var(--accent); color: var(--accent); }
+.readout { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.readout b { color: var(--text); font-weight: 500; }
+.explain { font-size: .92rem; }
+.explain p { margin: 0 0 8px; }
+.hint { font-size: .85rem; color: var(--muted); }
+
+@media (min-width: 900px) {
+  .sim { grid-template-columns: 1fr 340px; height: calc(100vh - 53px); }
+  .sim canvas { height: 100%; }
+  .panel { overflow-y: auto; }
+}
