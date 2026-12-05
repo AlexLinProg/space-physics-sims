@@ -35,6 +35,66 @@ function reset() {
 const vals = bindSliders(document.getElementById('panel'));
 document.getElementById('pause').onclick = () => { paused = !paused; };
 document.getElementById('reset').onclick = reset;
+document.getElementById('clear').onclick = () => {
+  sim.bodies = sim.bodies.filter(b => !b.mine);
+  sim.accel();
+};
+
+// запуск своего тела: тап = круговая орбита вокруг Солнца, протяжка = своя скорость
+const EARTH_M = 3.0e-6;
+const kindSel = document.getElementById('kind');
+document.addEventListener('langchange', () => {
+  // у select два набора option, после смены языка выбираем видимый с тем же значением
+  const v = kindSel.value;
+  kindSel.value = v;
+  const opt = [...kindSel.options].find(o => o.value === v && o.lang === Lang.get());
+  if (opt) opt.selected = true;
+});
+let drag = null;
+
+function toWorld(sx, sy) { const s = scale(); return [(sx - W / 2) / s, (H / 2 - sy) / s]; }
+function pointer(e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+
+canvas.addEventListener('pointerdown', e => {
+  canvas.setPointerCapture(e.pointerId);
+  const [sx, sy] = pointer(e);
+  drag = { sx, sy, ex: sx, ey: sy };
+});
+canvas.addEventListener('pointermove', e => {
+  if (!drag) return;
+  [drag.ex, drag.ey] = pointer(e);
+});
+canvas.addEventListener('pointerup', () => {
+  if (!drag) return;
+  launch(drag);
+  drag = null;
+});
+canvas.addEventListener('pointercancel', () => { drag = null; });
+
+function launch(d) {
+  const [x, y] = toWorld(d.sx, d.sy);
+  const sun = sim.bodies[0];
+  const comet = kindSel.value === 'comet';
+  let vx, vy;
+  const len = Math.hypot(d.ex - d.sx, d.ey - d.sy);
+  if (len < 8) {
+    const rx = x - sun.x, ry = y - sun.y, r = Math.hypot(rx, ry) || 1e-3;
+    const v = Math.sqrt(G * sun.m / r);
+    vx = sun.vx - v * ry / r; vy = sun.vy + v * rx / r;
+  } else {
+    // длина стрелки в а.е. * 2 = скорость в а.е./год (у Земли ~6.3)
+    const k = 2;
+    vx = sun.vx + (d.ex - d.sx) / scale() * k * vals.zoom / 2;
+    vy = sun.vy - (d.ey - d.sy) / scale() * k * vals.zoom / 2;
+  }
+  sim.add({
+    mine: true, comet, x, y, vx, vy, trail: [],
+    m: comet ? 1e-12 : EARTH_M * 10 ** vals.mass,
+    r: comet ? 2.5 : 3 + vals.mass,
+    color: comet ? '#cfe8ff' : '#7dffb0',
+    name: comet ? { ru: 'комета', en: 'comet' } : { ru: 'моя планета', en: 'my planet' },
+  });
+}
 
 function scale() { return Math.min(W, H) / 2 / vals.zoom; }
 function toScreen(x, y) { const s = scale(); return [W / 2 + x * s, H / 2 - y * s]; }
@@ -71,12 +131,34 @@ function draw() {
       ctx.stroke();
     }
   }
+  const sun = sim.bodies[0];
   for (const b of sim.bodies) {
     const [sx, sy] = toScreen(b.x, b.y);
+    if (b.comet) {
+      // хвост смотрит от Солнца и длиннее, когда комета ближе
+      const dx = b.x - sun.x, dy = b.y - sun.y, r = Math.hypot(dx, dy) || 1;
+      const L = Math.min(60, 25 / r);
+      const g = ctx.createLinearGradient(sx, sy, sx + dx / r * L, sy - dy / r * L);
+      g.addColorStop(0, 'rgba(200,230,255,0.8)');
+      g.addColorStop(1, 'rgba(200,230,255,0)');
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + dx / r * L, sy - dy / r * L); ctx.stroke();
+    }
     ctx.fillStyle = b.color;
     ctx.beginPath();
     ctx.arc(sx, sy, b.r, 0, Math.PI * 2);
     ctx.fill();
+  }
+  if (drag) {
+    const len = Math.hypot(drag.ex - drag.sx, drag.ey - drag.sy);
+    ctx.strokeStyle = '#7dffb0';
+    ctx.fillStyle = '#7dffb0';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(drag.sx, drag.sy, 4, 0, Math.PI * 2); ctx.fill();
+    if (len >= 8) {
+      ctx.beginPath(); ctx.moveTo(drag.sx, drag.sy); ctx.lineTo(drag.ex, drag.ey); ctx.stroke();
+    }
   }
   document.getElementById('readout').innerHTML =
     t({ ru: 'Прошло лет: ', en: 'Years passed: ' }) + '<b>' + sim.time.toFixed(2) + '</b>';

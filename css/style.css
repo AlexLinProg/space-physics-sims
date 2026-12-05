@@ -81,3 +81,5 @@ html[data-lang="en"] [lang="ru"] { display: none; }
   .sim canvas { height: 100%; }
   .panel { overflow-y: auto; }
 }
+html[data-lang="ru"] option[lang="en"],
+html[data-lang="en"] option[lang="ru"] { display: none; }
