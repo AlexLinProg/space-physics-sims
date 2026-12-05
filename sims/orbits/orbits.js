@@ -82,10 +82,11 @@ function launch(d) {
     const v = Math.sqrt(G * sun.m / r);
     vx = sun.vx - v * ry / r; vy = sun.vy + v * rx / r;
   } else {
-    // длина стрелки в а.е. * 2 = скорость в а.е./год (у Земли ~6.3)
-    const k = 2;
-    vx = sun.vx + (d.ex - d.sx) / scale() * k * vals.zoom / 2;
-    vy = sun.vy - (d.ey - d.sy) / scale() * k * vals.zoom / 2;
+    // стрелка в четверть экрана = круговая скорость в этой точке, так удобно при любом масштабе
+    const r = Math.hypot(x - sun.x, y - sun.y) || 1e-3;
+    const k = Math.sqrt(G * sun.m / r) / (Math.min(W, H) / 4);
+    vx = sun.vx + (d.ex - d.sx) * k;
+    vy = sun.vy - (d.ey - d.sy) * k;
   }
   sim.add({
     mine: true, comet, x, y, vx, vy, trail: [],
