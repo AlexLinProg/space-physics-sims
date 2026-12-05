@@ -42,14 +42,11 @@ document.getElementById('clear').onclick = () => {
 
 // запуск своего тела: тап = круговая орбита вокруг Солнца, протяжка = своя скорость
 const EARTH_M = 3.0e-6;
-const kindSel = document.getElementById('kind');
-document.addEventListener('langchange', () => {
-  // у select два набора option, после смены языка выбираем видимый с тем же значением
-  const v = kindSel.value;
-  kindSel.value = v;
-  const opt = [...kindSel.options].find(o => o.value === v && o.lang === Lang.get());
-  if (opt) opt.selected = true;
-});
+let kind = 'planet';
+document.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => {
+  kind = b.dataset.kind;
+  document.querySelectorAll('[data-kind]').forEach(x => x.classList.toggle('on', x === b));
+}));
 let drag = null;
 
 function toWorld(sx, sy) { const s = scale(); return [(sx - W / 2) / s, (H / 2 - sy) / s]; }
@@ -74,7 +71,7 @@ canvas.addEventListener('pointercancel', () => { drag = null; });
 function launch(d) {
   const [x, y] = toWorld(d.sx, d.sy);
   const sun = sim.bodies[0];
-  const comet = kindSel.value === 'comet';
+  const comet = kind === 'comet';
   let vx, vy;
   const len = Math.hypot(d.ex - d.sx, d.ey - d.sy);
   if (len < 8) {

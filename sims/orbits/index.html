@@ -29,10 +29,8 @@
       <span lang="en">Tap the field and the body goes on a circular orbit. Drag, and it gets speed along the arrow: a quarter of the screen is exactly the circular speed.</span>
     </p>
     <div class="btns">
-      <select id="kind">
-        <option value="planet" lang="ru">планета</option><option value="planet" lang="en">planet</option>
-        <option value="comet" lang="ru">комета</option><option value="comet" lang="en">comet</option>
-      </select>
+      <button type="button" class="on" data-kind="planet"><span lang="ru">планета</span><span lang="en">planet</span></button>
+      <button type="button" data-kind="comet"><span lang="ru">комета</span><span lang="en">comet</span></button>
     </div>
     <div class="ctrl">
       <label for="mass"><span><span lang="ru">Масса планеты, массы Земли</span><span lang="en">Planet mass, Earth masses</span></span><output for="mass"></output></label>

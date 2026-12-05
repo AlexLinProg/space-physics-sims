@@ -65,7 +65,7 @@ html[data-lang="en"] [lang="ru"] { display: none; }
 .ctrl output { color: var(--warm); font-variant-numeric: tabular-nums; }
 .ctrl input[type=range] { width: 100%; accent-color: var(--accent); }
 .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
-.btns button, .btns select {
+.btns button {
   background: #18203a; color: var(--text); border: 1px solid var(--line);
   border-radius: 8px; padding: 6px 12px; font: inherit; font-size: .9rem; cursor: pointer;
 }
@@ -81,5 +81,3 @@ html[data-lang="en"] [lang="ru"] { display: none; }
   .sim canvas { height: 100%; }
   .panel { overflow-y: auto; }
 }
-html[data-lang="ru"] option[lang="en"],
-html[data-lang="en"] option[lang="ru"] { display: none; }
