@@ -1,4 +1,11 @@
-const SIMS = [];
+const SIMS = [
+  {
+    href: 'sims/orbits/', img: 'img/orbits.svg',
+    title: { ru: 'Солнечная система', en: 'Solar system' },
+    text: { ru: 'Гравитация, орбиты и законы Кеплера. Запусти свою планету или комету.',
+            en: 'Gravity, orbits and Kepler laws. Launch your own planet or comet.' },
+  },
+];
 
 function renderCards() {
   const box = document.getElementById('cards');
