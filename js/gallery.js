@@ -5,6 +5,12 @@ const SIMS = [
     text: { ru: 'Гравитация, орбиты и законы Кеплера. Запусти свою планету или комету.',
             en: 'Gravity, orbits and Kepler laws. Launch your own planet or comet.' },
   },
+  {
+    href: 'sims/slingshot/', img: 'img/slingshot.svg',
+    title: { ru: 'Гравитационная праща', en: 'Gravity assist' },
+    text: { ru: 'Как зонд разгоняется о планету и почему это не бесплатно для неё.',
+            en: 'How a probe gets faster by flying past a planet.' },
+  },
 ];
 
 function renderCards() {
