@@ -114,6 +114,26 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+// оскулирующие элементы орбиты относительно Солнца
+function elements(b) {
+  const sun = sim.bodies[0];
+  const rx = b.x - sun.x, ry = b.y - sun.y, vx = b.vx - sun.vx, vy = b.vy - sun.vy;
+  const mu = G * (sun.m + b.m);
+  const r = Math.hypot(rx, ry), v2 = vx * vx + vy * vy;
+  const E = v2 / 2 - mu / r;
+  const h = rx * vy - ry * vx;
+  const e = Math.sqrt(Math.max(0, 1 + 2 * E * h * h / (mu * mu)));
+  if (E >= 0) return { r, e, bound: false };
+  const a = -mu / (2 * E);
+  const T = 2 * Math.PI * Math.sqrt(a * a * a / mu);
+  return { r, e, a, T, bound: true };
+}
+
+function focusBody() {
+  const mine = sim.bodies.filter(b => b.mine);
+  return mine.length ? mine[mine.length - 1] : sim.bodies[3];
+}
+
 function draw() {
   ctx.fillStyle = '#000';
   ctx.fillRect(0, 0, W, H);
@@ -158,8 +178,24 @@ function draw() {
       ctx.beginPath(); ctx.moveTo(drag.sx, drag.sy); ctx.lineTo(drag.ex, drag.ey); ctx.stroke();
     }
   }
-  document.getElementById('readout').innerHTML =
-    t({ ru: 'Прошло лет: ', en: 'Years passed: ' }) + '<b>' + sim.time.toFixed(2) + '</b>';
+  const fb = focusBody();
+  const el = elements(fb);
+  const [fx, fy] = toScreen(fb.x, fb.y);
+  ctx.strokeStyle = '#ffffff88';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(fx, fy, fb.r + 5, 0, Math.PI * 2); ctx.stroke();
+
+  let html = t({ ru: 'Прошло лет: ', en: 'Years passed: ' }) + '<b>' + sim.time.toFixed(2) + '</b><br>' +
+    t(fb.name) + ': r = <b>' + el.r.toFixed(2) + '</b> ' + t({ ru: 'а.е.', en: 'AU' }) +
+    ', e = <b>' + el.e.toFixed(3) + '</b><br>';
+  if (el.bound) {
+    html += 'a = <b>' + el.a.toFixed(3) + '</b> ' + t({ ru: 'а.е.', en: 'AU' }) +
+      ', T = <b>' + el.T.toFixed(3) + '</b> ' + t({ ru: 'лет', en: 'yr' }) +
+      '<br>T&sup2; / a&sup3; = <b>' + (el.T * el.T / el.a ** 3).toFixed(4) + '</b>';
+  } else {
+    html += t({ ru: 'Орбита незамкнутая: тело улетает навсегда', en: 'Open orbit: the body escapes for good' });
+  }
+  document.getElementById('readout').innerHTML = html;
 }
 
 reset();
