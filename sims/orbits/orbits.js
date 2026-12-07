@@ -40,6 +40,46 @@ document.getElementById('clear').onclick = () => {
   sim.accel();
 };
 
+// 2-й закон Кеплера: секторы за равное время
+let showAreas = false, areas = null;
+const areasBtn = document.getElementById('areas');
+areasBtn.onclick = () => {
+  showAreas = !showAreas;
+  areasBtn.classList.toggle('on', showAreas);
+  areas = null;
+};
+
+function trackAreas() {
+  const b = focusBody(), sun = sim.bodies[0];
+  const p = [b.x - sun.x, b.y - sun.y];
+  if (!areas || areas.body !== b) {
+    const el = elements(b);
+    areas = { body: b, dt: el.bound ? el.T / 12 : 0.05, t0: sim.time, segs: [[p]] };
+    return;
+  }
+  const seg = areas.segs[areas.segs.length - 1];
+  seg.push(p);
+  if (sim.time - areas.t0 >= areas.dt) {
+    areas.t0 += areas.dt;
+    areas.segs.push([p]);
+    if (areas.segs.length > 12) areas.segs.shift();
+  }
+}
+
+function drawAreas() {
+  const sun = sim.bodies[0];
+  const [cx, cy] = toScreen(sun.x, sun.y);
+  areas.segs.forEach((seg, i) => {
+    if (seg.length < 2) return;
+    ctx.fillStyle = i % 2 ? 'rgba(111,179,255,0.25)' : 'rgba(255,197,107,0.25)';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    for (const [x, y] of seg) { const [sx, sy] = toScreen(sun.x + x, sun.y + y); ctx.lineTo(sx, sy); }
+    ctx.closePath();
+    ctx.fill();
+  });
+}
+
 // запуск своего тела: тап = круговая орбита вокруг Солнца, протяжка = своя скорость
 const EARTH_M = 3.0e-6;
 let kind = 'planet';
@@ -106,6 +146,7 @@ function frame(now) {
   if (!paused) {
     const n = Math.min(Math.ceil(vals.speed * real / DT), 5000);
     for (let i = 0; i < n; i++) sim.step(vals.speed * real / n);
+    if (showAreas) trackAreas();
     if (++trailTick % 2 === 0) {
       for (const b of sim.bodies) { b.trail.push(b.x, b.y); if (b.trail.length > TRAIL * 2) b.trail.splice(0, 2); }
     }
@@ -137,6 +178,7 @@ function focusBody() {
 function draw() {
   ctx.fillStyle = '#000';
   ctx.fillRect(0, 0, W, H);
+  if (showAreas && areas) drawAreas();
   for (const b of sim.bodies) {
     if (b.trail.length > 2) {
       ctx.strokeStyle = b.color + '66';
