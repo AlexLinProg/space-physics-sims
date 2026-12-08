@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Двойной маятник | Double pendulum</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="top">
+  <h1><a class="back" href="../../">&larr;</a><span lang="ru">Двойной маятник</span><span lang="en">Double pendulum</span></h1>
+  <button class="lang-btn" type="button">EN</button>
+</header>
+<div class="sim">
+  <canvas id="c"></canvas>
+  <div class="panel" id="panel">
+    <div class="btns">
+      <button type="button" id="go"><span lang="ru">Заново</span><span lang="en">Restart</span></button>
+      <button type="button" id="pause"><span lang="ru">Пауза</span><span lang="en">Pause</span></button>
+      <button type="button" id="fan"><span lang="ru">Веер из 100</span><span lang="en">Fan of 100</span></button>
+    </div>
+    <p class="readout" id="readout"></p>
+    <h3><span lang="ru">Параметры</span><span lang="en">Settings</span></h3>
+    <div class="ctrl">
+      <label for="th1"><span><span lang="ru">Угол верхнего, &deg;</span><span lang="en">Upper angle, &deg;</span></span><output for="th1"></output></label>
+      <input type="range" id="th1" data-key="th1" min="-180" max="180" step="1" value="130">
+    </div>
+    <div class="ctrl">
+      <label for="th2"><span><span lang="ru">Угол нижнего, &deg;</span><span lang="en">Lower angle, &deg;</span></span><output for="th2"></output></label>
+      <input type="range" id="th2" data-key="th2" min="-180" max="180" step="1" value="150">
+    </div>
+    <div class="ctrl">
+      <label for="n"><span><span lang="ru">Сколько маятников</span><span lang="en">How many pendulums</span></span><output for="n"></output></label>
+      <input type="range" id="n" data-key="n" min="1" max="100" step="1" value="2">
+    </div>
+    <div class="ctrl">
+      <label for="eps"><span><span lang="ru">Разница в угле между ними, рад</span><span lang="en">Angle difference between them, rad</span></span><output for="eps"></output></label>
+      <input type="range" id="eps" data-key="eps" min="-9" max="-1" step="1" value="-3" data-fmt="Math.pow(10, v).toPrecision(1)">
+    </div>
+    <div class="ctrl">
+      <label for="l1"><span><span lang="ru">Длина верхнего, м</span><span lang="en">Upper length, m</span></span><output for="l1"></output></label>
+      <input type="range" id="l1" data-key="l1" min="0.3" max="2" step="0.1" value="1" data-fmt="v.toFixed(1)">
+    </div>
+    <div class="ctrl">
+      <label for="l2"><span><span lang="ru">Длина нижнего, м</span><span lang="en">Lower length, m</span></span><output for="l2"></output></label>
+      <input type="range" id="l2" data-key="l2" min="0.3" max="2" step="0.1" value="1" data-fmt="v.toFixed(1)">
+    </div>
+    <div class="ctrl">
+      <label for="m1"><span><span lang="ru">Масса верхнего, кг</span><span lang="en">Upper mass, kg</span></span><output for="m1"></output></label>
+      <input type="range" id="m1" data-key="m1" min="0.2" max="5" step="0.1" value="1" data-fmt="v.toFixed(1)">
+    </div>
+    <div class="ctrl">
+      <label for="m2"><span><span lang="ru">Масса нижнего, кг</span><span lang="en">Lower mass, kg</span></span><output for="m2"></output></label>
+      <input type="range" id="m2" data-key="m2" min="0.2" max="5" step="0.1" value="1" data-fmt="v.toFixed(1)">
+    </div>
+    <div class="ctrl">
+      <label for="g"><span><span lang="ru">g, м/с&sup2; (Луна 1.6, Земля 9.8, Юпитер 24.8)</span><span lang="en">g, m/s&sup2; (Moon 1.6, Earth 9.8, Jupiter 24.8)</span></span><output for="g"></output></label>
+      <input type="range" id="g" data-key="g" min="1" max="25" step="0.1" value="9.8" data-fmt="v.toFixed(1)">
+    </div>
+    <div class="ctrl">
+      <label for="speed"><span><span lang="ru">Скорость времени</span><span lang="en">Time speed</span></span><output for="speed"></output></label>
+      <input type="range" id="speed" data-key="speed" min="0.1" max="2" step="0.1" value="1" data-fmt="'x' + v.toFixed(1)">
+    </div>
+    <p class="hint">
+      <span lang="ru">Грузы можно тянуть пальцем или мышкой, после отпускания всё начнётся заново. Внизу график: насколько разошлись первые два маятника, по логарифмической шкале. Пунктир - уровень 1 рад.</span>
+      <span lang="en">You can drag the bobs with a finger or mouse, everything restarts when you let go. The graph at the bottom shows how far apart the first two pendulums are, on a log scale. The dashed line is 1 rad.</span>
+    </p>
+    <h3><span lang="ru">Что тут происходит</span><span lang="en">What is going on</span></h3>
+    <div class="explain" lang="ru">
+      <p>Два маятника стартуют почти одинаково: разница в угле тысячная доля радиана, на глаз её не видно. Секунд пять они качаются вместе, а потом расходятся и дальше двигаются совсем по-разному.</p>
+      <p>Это и есть хаос. Тут нет никакой случайности, всё по законам Ньютона, но любая крошечная разница растёт экспоненциально. На графике внизу это видно как почти прямая линия вверх (на логарифмической шкале экспонента - прямая). Поэтому предсказать, где будет маятник через минуту, на практике нельзя: для этого надо знать начальный угол с бесконечной точностью.</p>
+      <p>Поставь оба угла около 10&deg;. Маятник просто спокойно качается, и разница почти не растёт. Хаос включается, только когда энергии достаточно, чтобы грузы начали перекидываться.</p>
+      <p>Нажми «Веер из 100»: сто маятников с разницей в миллионную долю радиана. Сначала они как один, потом разлетаются радугой.</p>
+      <p>Упрощения: стержни невесомые и жёсткие, грузы точечные, трения нет. Поэтому маятник качается вечно, а ошибка энергии внизу показывает только неточность численного метода.</p>
+    </div>
+    <div class="explain" lang="en">
+      <p>Two pendulums start almost the same: the angle differs by a thousandth of a radian, you can not see it. For about five seconds they swing together, then they split and move in a completely different way.</p>
+      <p>This is chaos. There is nothing random here, just Newton's laws, but any tiny difference grows exponentially. On the graph below this looks like an almost straight line going up (on a log scale an exponent is a straight line). So in practice you can not predict where the pendulum will be in a minute: you would need to know the starting angle with infinite precision.</p>
+      <p>Set both angles to about 10&deg;. The pendulum just swings calmly and the difference almost does not grow. Chaos only starts when there is enough energy for the bobs to flip over.</p>
+      <p>Press "Fan of 100": a hundred pendulums that differ by a millionth of a radian. At first they move as one, then they fly apart like a rainbow.</p>
+      <p>Simplifications: the rods are weightless and rigid, the bobs are points and there is no friction. So the pendulum swings forever, and the energy error shows only how inexact the numerical method is.</p>
+    </div>
+  </div>
+</div>
+<script src="../../js/common.js"></script>
+<script src="pendulum.js"></script>
+</body>
+</html>
