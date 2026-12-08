@@ -17,6 +17,12 @@ const SIMS = [
     text: { ru: 'Как гнётся свет около горизонта и откуда берётся тень.',
             en: 'How light bends near the horizon and where the shadow comes from.' },
   },
+  {
+    href: 'sims/pendulum/', img: 'img/pendulum.svg',
+    title: { ru: 'Двойной маятник', en: 'Double pendulum' },
+    text: { ru: 'Хаос: два почти одинаковых маятника через несколько секунд ведут себя совсем по-разному.',
+            en: 'Chaos: two almost identical pendulums move in totally different ways after a few seconds.' },
+  },
 ];
 
 function renderCards() {
