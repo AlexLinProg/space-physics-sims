@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чёрная дыра | Black hole</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="top">
+  <h1><a class="back" href="../../">&larr;</a><span lang="ru">Чёрная дыра</span><span lang="en">Black hole</span></h1>
+  <button class="lang-btn" type="button">EN</button>
+</header>
+<div class="sim">
+  <canvas id="c"></canvas>
+  <div class="panel" id="panel">
+    <h3><span lang="ru">Параметры</span><span lang="en">Settings</span></h3>
+    <div class="ctrl">
+      <label for="b"><span><span lang="ru">Прицельный параметр луча, M</span><span lang="en">Impact parameter of the ray, M</span></span><output for="b"></output></label>
+      <input type="range" id="b" data-key="b" min="2" max="14" step="0.01" value="5.6" data-fmt="v.toFixed(2)">
+    </div>
+    <div class="ctrl">
+      <label for="n"><span><span lang="ru">Лучей в пучке</span><span lang="en">Rays in the beam</span></span><output for="n"></output></label>
+      <input type="range" id="n" data-key="n" min="0" max="40" step="1" value="16" data-fmt="v">
+    </div>
+    <p class="readout" id="readout"></p>
+  </div>
+</div>
+<script src="../../js/common.js"></script>
+<script src="blackhole.js"></script>
+</body>
+</html>
