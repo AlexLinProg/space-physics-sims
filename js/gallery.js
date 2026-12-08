@@ -11,6 +11,12 @@ const SIMS = [
     text: { ru: 'Как зонд разгоняется о планету и почему это не бесплатно для неё.',
             en: 'How a probe gets faster by flying past a planet.' },
   },
+  {
+    href: 'sims/blackhole/', img: 'img/blackhole.svg',
+    title: { ru: 'Чёрная дыра', en: 'Black hole' },
+    text: { ru: 'Как гнётся свет около горизонта и откуда берётся тень.',
+            en: 'How light bends near the horizon and where the shadow comes from.' },
+  },
 ];
 
 function renderCards() {
