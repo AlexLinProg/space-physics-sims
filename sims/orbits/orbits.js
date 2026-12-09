@@ -144,8 +144,14 @@ function frame(now) {
   const real = Math.min((now - last) / 1000, 0.05);
   last = now;
   if (!paused) {
-    const n = Math.min(Math.ceil(vals.speed * real / DT), 5000);
-    for (let i = 0; i < n; i++) sim.step(vals.speed * real / n);
+    // шаг уменьшается при близких пролётах, если не успели за кадр, симуляция просто чуть притормозит
+    const span = vals.speed * real;
+    let done = 0;
+    for (let i = 0; i < 20000 && done < span; i++) {
+      const h = Math.min(sim.safeDt(DT), span - done);
+      sim.step(h);
+      done += h;
+    }
     if (showAreas) trackAreas();
     if (++trailTick % 2 === 0) {
       for (const b of sim.bodies) { b.trail.push(b.x, b.y); if (b.trail.length > TRAIL * 2) b.trail.splice(0, 2); }

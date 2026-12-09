@@ -19,17 +19,27 @@ class NBody {
   accel() {
     const bs = this.bodies, n = bs.length;
     for (const b of bs) { b.ax = 0; b.ay = 0; }
+    let tff2 = Infinity;
     for (let i = 0; i < n; i++) {
       const a = bs[i];
       for (let j = i + 1; j < n; j++) {
         const b = bs[j];
         const dx = b.x - a.x, dy = b.y - a.y;
         const r2 = dx * dx + dy * dy + this.soft2;
-        const inv = 1 / (r2 * Math.sqrt(r2));
+        const r3 = r2 * Math.sqrt(r2), inv = 1 / r3;
+        const t2 = r3 / (G * (a.m + b.m)); // квадрат времени свободного падения для этой пары
+        if (t2 < tff2) tff2 = t2;
         a.ax += G * b.m * dx * inv; a.ay += G * b.m * dy * inv;
         b.ax -= G * a.m * dx * inv; b.ay -= G * a.m * dy * inv;
       }
     }
+    this.tff2 = tff2;
+  }
+
+  // шаг для самой близкой пары: при пролёте около Солнца скорость огромная, и обычный шаг
+  // перепрыгивает через перицентр, тело получает лишнюю энергию и улетает
+  safeDt(maxDt, eta = 0.005) {
+    return Math.min(maxDt, eta * Math.sqrt(this.tff2));
   }
 
   step(dt) {
