@@ -29,6 +29,29 @@
       <label for="speed"><span><span lang="ru">Оборотов планеты в секунду</span><span lang="en">Planet orbits per second</span></span><output for="speed"></output></label>
       <input type="range" id="speed" data-key="speed" min="0.2" max="10" step="0.1" value="3" data-fmt="v.toFixed(1)">
     </div>
+    <p class="hint">
+      <span lang="ru">Тапни по картинке, и там появится частица, которая стоит на месте (относительно звезды и планеты). Если потянуть, она получит скорость. Красные частицы стартуют около L1 и L2.</span>
+      <span lang="en">Tap the picture and a particle appears there, standing still (relative to the star and the planet). Drag to give it some speed. The red particles start near L1 and L2.</span>
+    </p>
+    <h3><span lang="ru">Что тут происходит</span><span lang="en">What is going on</span></h3>
+    <div class="explain" lang="ru">
+      <p>Звезда и планета ходят по кругу, а мы смотрим из системы, которая крутится вместе с ними. Поэтому они стоят на месте. Вокруг летают лёгкие частицы (астероиды, пыль, зонды), сами они никого не притягивают.</p>
+      <p>Цвет - это эффективный потенциал: гравитация плюс центробежная сила, которая появляется во вращающейся системе. Чем светлее, тем выше «холм». Жёлтые линии проходят через L1, L2 и L3.</p>
+      <p>В точках Лагранжа все силы уравновешены, и частица может висеть там всё время. L1, L2 и L3 лежат на одной линии со звездой и планетой, и равновесие в них неустойчивое: чуть сдвинулась, и частица уходит. Это видно по красным. Настоящие аппараты там тоже есть (SOHO в L1 Солнце-Земля, «Джеймс Уэбб» около L2), но им приходится иногда подправлять орбиту двигателями.</p>
+      <p>L4 и L5 стоят на вершинах холмов, казалось бы, оттуда всё должно скатываться. Но частицу, которая начала падать, разворачивает сила Кориолиса, и она начинает кружить около точки. Получается траектория, похожая на головастика. Так около L4 и L5 Юпитера живут тысячи астероидов, их называют троянцами.</p>
+      <p>Зелёная частица стартует около L3 и медленно ползёт вдоль орбиты. Подлетев к планете, она поворачивает назад и уходит на другую сторону. Это подкова. Похоже двигаются спутники Сатурна Янус и Епиметей: раз в четыре года они меняются орбитами.</p>
+      <p>Подвигай ползунок массы. L4 и L5 устойчивы, только пока планета легче звезды примерно в 25 раз (доля меньше 0.0385). У Земли с Луной это ещё выполняется, но место для головастиков уже меньше, и широкие разваливаются. Выше предела разлетаются все.</p>
+      <p>Упрощения: орбиты круговые, всё в одной плоскости, частицы друг друга не тянут. Энергия во вращающейся системе не сохраняется, зато сохраняется константа Якоби, её ошибка показывает точность расчёта.</p>
+    </div>
+    <div class="explain" lang="en">
+      <p>The star and the planet go around in circles, and we look from a frame that rotates with them. That is why they stand still. Light particles fly around (asteroids, dust, probes), they do not pull anything themselves.</p>
+      <p>The color is the effective potential: gravity plus the centrifugal force that shows up in a rotating frame. Lighter means a higher "hill". The yellow lines go through L1, L2 and L3.</p>
+      <p>At the Lagrange points all forces balance, and a particle can stay there forever. L1, L2 and L3 lie on one line with the star and the planet, and the balance there is unstable: move a bit and the particle drifts away. You can see it with the red ones. Real spacecraft live there too (SOHO at Sun-Earth L1, James Webb near L2), but they have to correct the orbit with engines from time to time.</p>
+      <p>L4 and L5 sit on top of the hills, so you would think everything rolls down from there. But when a particle starts to fall, the Coriolis force turns it, and it starts circling around the point. The path looks like a tadpole. This is how thousands of asteroids live near Jupiter's L4 and L5, they are called Trojans.</p>
+      <p>The green particle starts near L3 and slowly crawls along the orbit. When it gets close to the planet it turns back and goes to the other side. This is a horseshoe. Saturn's moons Janus and Epimetheus move in a similar way: every four years they swap orbits.</p>
+      <p>Move the mass slider. L4 and L5 are stable only while the planet is about 25 times lighter than the star (fraction below 0.0385). Earth and Moon still pass, but there is less room for tadpoles and the wide ones fall apart. Above the limit everything flies away.</p>
+      <p>Simplifications: circular orbits, everything in one plane, particles do not pull each other. Energy is not conserved in a rotating frame, but the Jacobi constant is, and its error shows how exact the calculation is.</p>
+    </div>
   </div>
 </div>
 <script src="../../js/common.js"></script>
