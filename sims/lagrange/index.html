@@ -14,11 +14,20 @@
 <div class="sim">
   <canvas id="c"></canvas>
   <div class="panel" id="panel">
+    <div class="btns">
+      <button type="button" id="go"><span lang="ru">Заново</span><span lang="en">Restart</span></button>
+      <button type="button" id="pause"><span lang="ru">Пауза</span><span lang="en">Pause</span></button>
+      <button type="button" id="clear"><span lang="ru">Убрать частицы</span><span lang="en">Remove particles</span></button>
+    </div>
     <p class="readout" id="readout"></p>
     <h3><span lang="ru">Параметры</span><span lang="en">Settings</span></h3>
     <div class="ctrl">
       <label for="lmu"><span><span lang="ru">Доля массы планеты (Солнце-Юпитер 0.001, Земля-Луна 0.012)</span><span lang="en">Planet mass fraction (Sun-Jupiter 0.001, Earth-Moon 0.012)</span></span><output for="lmu"></output></label>
       <input type="range" id="lmu" data-key="lmu" min="-4" max="-1" step="0.05" value="-3" data-fmt="Math.pow(10, v).toPrecision(2)">
+    </div>
+    <div class="ctrl">
+      <label for="speed"><span><span lang="ru">Оборотов планеты в секунду</span><span lang="en">Planet orbits per second</span></span><output for="speed"></output></label>
+      <input type="range" id="speed" data-key="speed" min="0.2" max="10" step="0.1" value="3" data-fmt="v.toFixed(1)">
     </div>
   </div>
 </div>
