@@ -23,6 +23,12 @@ const SIMS = [
     text: { ru: 'Хаос: два почти одинаковых маятника через несколько секунд ведут себя совсем по-разному.',
             en: 'Chaos: two almost identical pendulums move in totally different ways after a few seconds.' },
   },
+  {
+    href: 'sims/lagrange/', img: 'img/lagrange.svg',
+    title: { ru: 'Точки Лагранжа', en: 'Lagrange points' },
+    text: { ru: 'Где можно висеть рядом с планетой, и почему у Юпитера тысячи попутчиков.',
+            en: 'Where you can hang next to a planet, and why Jupiter has thousands of companions.' },
+  },
 ];
 
 function renderCards() {
