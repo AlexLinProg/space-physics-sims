@@ -26,7 +26,7 @@ const DT = 0.002;
 let last = performance.now();
 
 function frame(now) {
-  const real = Math.min((now - last) / 1000, 0.05);
+  const real = Math.max(0, Math.min((now - last) / 1000, 0.05)); // первый кадр бывает с меткой раньше старта
   last = now;
   if (!crashed && sim.time < 40) {
     const n = Math.ceil(real / DT);

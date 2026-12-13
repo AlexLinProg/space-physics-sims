@@ -76,7 +76,7 @@ function color(i, a) {
 
 let last = performance.now();
 function frame(now) {
-  const real = Math.min((now - last) / 1000, 0.05);
+  const real = Math.max(0, Math.min((now - last) / 1000, 0.05)); // первый кадр бывает с меткой раньше старта
   last = now;
   if (!paused && !dragging) {
     const span = real * vals.speed;

@@ -141,7 +141,7 @@ const DT = 2e-4; // шаг в годах, меньше орбиты Меркур
 let last = performance.now(), trailTick = 0;
 
 function frame(now) {
-  const real = Math.min((now - last) / 1000, 0.05);
+  const real = Math.max(0, Math.min((now - last) / 1000, 0.05)); // первый кадр бывает с меткой раньше старта
   last = now;
   if (!paused) {
     // шаг уменьшается при близких пролётах, если не успели за кадр, симуляция просто чуть притормозит
