@@ -79,7 +79,8 @@ function draw() {
 
   const cur = hist.length ? hist[hist.length - 1] : { v: v0, vr: 0 };
   const dv = cur.v - v0;
-  let html = t({ ru: 'Скорость зонда: ', en: 'Probe speed: ' }) + '<b>' + v0.toFixed(2) + '</b> &rarr; <b>' + cur.v.toFixed(2) +
+  let html = t({ ru: 'Скорость зонда: была ', en: 'Probe speed: was ' }) + '<b>' + v0.toFixed(2) + '</b>' +
+    t({ ru: ', сейчас ', en: ', now ' }) + '<b>' + cur.v.toFixed(2) +
     '</b> (' + (dv >= 0 ? '+' : '') + dv.toFixed(2) + ')<br>' +
     t({ ru: 'Относительно планеты: ', en: 'Relative to the planet: ' }) + '<b>' + cur.vr.toFixed(2) + '</b>';
   if (crashed) html += '<br>' + t({ ru: 'Зонд врезался в планету', en: 'The probe hit the planet' });
