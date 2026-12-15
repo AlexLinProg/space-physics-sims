@@ -14,6 +14,11 @@
 <div class="sim">
   <canvas id="c"></canvas>
   <div class="panel" id="panel">
+    <div class="btns">
+      <button type="button" id="go"><span lang="ru">Запустить</span><span lang="en">Launch</span></button>
+      <button type="button" id="frame"><span lang="ru">Вид от планеты</span><span lang="en">Planet view</span></button>
+    </div>
+    <p class="readout" id="readout"></p>
     <h3><span lang="ru">Параметры</span><span lang="en">Settings</span></h3>
     <div class="ctrl">
       <label for="U"><span><span lang="ru">Скорость планеты</span><span lang="en">Planet speed</span></span><output for="U"></output></label>
@@ -31,11 +36,6 @@
       <label for="mu"><span><span lang="ru">Масса планеты</span><span lang="en">Planet mass</span></span><output for="mu"></output></label>
       <input type="range" id="mu" data-key="mu" min="1" max="20" step="0.5" value="6" data-fmt="v.toFixed(1)">
     </div>
-    <div class="btns">
-      <button type="button" id="go"><span lang="ru">Запустить</span><span lang="en">Launch</span></button>
-      <button type="button" id="frame"><span lang="ru">Вид от планеты</span><span lang="en">Planet view</span></button>
-    </div>
-    <p class="readout" id="readout"></p>
     <p class="hint">
       <span lang="ru">Внизу график: жёлтая линия - скорость зонда как её видно со стороны, синяя - относительно планеты.</span>
       <span lang="en">The graph at the bottom: yellow is the probe speed seen from outside, blue is the speed relative to the planet.</span>
